@@ -55,6 +55,7 @@ ram.runtime = "50M"
     main.url = "/"
 
     [resources.ports]
+    # BitTorrent peer port opened in the firewall -also used for DHT-
     main.default = 5000
 
     [resources.apt]
