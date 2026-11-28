@@ -37,8 +37,14 @@ ynh_setup_source --dest_dir="$install_dir" --full_replace
 ynh_script_progression "Upgrading system configurations related to $app..."
 
 ynh_config_add_phpfpm
-
 ynh_config_add_nginx
+
+#regenerates config.php and rtorrent.rc before the restart of the service,  the version of ruTorrent can change perhaps the port or paths too.
+rutorrent_add_configs
+
+ynh_config_add_systemd
+yunohost service add "$app" --description="rTorrent daemon used by ruTorrent" --log="/var/log/$app/rtorrent.log"
+ynh_config_add_logrotate "/var/log/$app"
 
 #=================================================
 # END OF SCRIPT
